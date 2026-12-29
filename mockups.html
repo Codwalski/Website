@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cody Lee · Project layout previews</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="mockups.css">
+  <script defer src="projects.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="mockups.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap switcher">
+      <a href="index.html#projects">← Portfolio</a>
+      <div role="group" aria-label="Layout preview">
+        <button data-mode="sheets">01 Sheets</button>
+        <button data-mode="feature">02 Spotlight</button>
+        <button data-mode="index">03 Index</button>
+      </div>
+      <button id="replay">↻ Replay</button>
+    </div>
+  </header>
+  <main id="projects" class="wrap">
+    <div class="row"><h1>Projects</h1><span class="dimension"></span><span class="label">Engineering portfolio</span></div>
+    <div class="layout">
+      <div class="cards"></div>
+      <button class="preview" aria-haspopup="dialog"></button>
+    </div>
+  </main>
+  <dialog aria-labelledby="heading">
+    <button class="close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>

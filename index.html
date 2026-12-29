@@ -5,13 +5,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cody Lee — Mechanical Engineering</title>
+  <script>
+    try {
+      if (localStorage.getItem('cody-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Storage is optional for local previews. */ }
+  </script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="theme.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="sketches.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="drawings.js"></script>
   <script defer src="assets/viewer.js"></script>
 </head>
 
-<body id="top">
+<body id="top" data-layout="sheets">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <filter id="graphite" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" seed="11" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
     <symbol id="arrow" viewBox="0 0 24 24">
       <path d="M5 19 19 5M6 5h13v13" />
     </symbol>
@@ -31,9 +46,38 @@
         </svg>
       </a>
       <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
-      <a class="btn" href="mailto:c85lee@uwaterloo.ca">Get in touch <svg>
-          <use href="#arrow" />
-        </svg></a>
+      <div class="header-tools">
+        <a class="btn" href="mailto:c85lee@uwaterloo.ca">Get in touch <svg>
+            <use href="#arrow" />
+          </svg></a>
+        <button id="lamp" type="button" role="switch" aria-label="Dark theme" aria-checked="false">
+          <svg viewBox="0 0 64 84" aria-hidden="true">
+            <defs>
+              <radialGradient id="lit-glass" cx=".45" cy=".55" r=".58">
+                <stop stop-color="#fffde2"/>
+                <stop offset=".65" stop-color="#ffe395"/>
+                <stop offset="1" stop-color="#ffb342"/>
+              </radialGradient>
+            </defs>
+            <path d="M25 -12V19M32 24H49Q53 24 53 28"/>
+            <g class="pull">
+              <path class="chain" d="M53 28V60" stroke-dasharray="1 3"/>
+              <g class="handle">
+                <path d="M53 59v5"/>
+                <circle cx="53" cy="68" r="4" fill="var(--accent)"/>
+              </g>
+            </g>
+            <g class="bulb">
+              <path class="rays" d="M5 38l4 2M3 51l5-1M10 64l4-4M25 70v-5M40 64l-4-4"/>
+              <path class="glass" d="M18 30C18 36 11 37 11 47a14 14 0 0 0 28 0c0-10-7-11-7-17Z"/>
+              <path class="filament" d="M22 32l-1 15 4-5 4 5-1-15"/>
+              <path stroke="white" stroke-width="2.5" d="M16 48q0 4 4 7"/>
+              <path class="socket" d="M18 32V21l4-4h6l4 4v11Z"/>
+              <path stroke="#8296b2" d="M19 24h12M19 28h12"/>
+            </g>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
   <main>
@@ -54,7 +98,8 @@
           </div>
         </div>
         <figure id="airframe">
-          <canvas hidden tabindex="0" aria-label="3D aircraft. Drag or use arrow keys to rotate. Press Space to pause or resume spinning."></canvas>
+          <canvas hidden tabindex="0"
+            aria-label="3D aircraft. Drag or use arrow keys to rotate. Press Space to pause or resume spinning."></canvas>
           <img src="assets/aircraft.png"
             alt="Concept drawing of a fixed-wing aircraft showing the internal frame and wing ribs">
         </figure>
@@ -62,7 +107,8 @@
     </section>
     <section class="wrap block" id="projects">
       <div class="row">
-        <h2>Selected projects</h2>
+        <h2>Projects</h2>
+        <span class="dimension" aria-hidden="true"></span>
         <div class="views" role="group" aria-label="Project layout">
           <button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20">
               <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" />
@@ -72,59 +118,40 @@
             </svg></button>
         </div>
       </div>
-      <div class="cards">
-        <article style="--pos:0%">
-          <button><span class="photo"></span><span class="meta">WatArrow · Aircraft structures</span><strong>Fuselage
-              prototype</strong><svg>
-              <use href="#arrow" />
-            </svg></button>
-          <p>I worked with several WatArrow subteams to fit their requirements into a fuselage we could manufacture on a
-            short timeline. I also designed and printed a fixture to hold the carbon-fiber skeleton in place while the
-            adhesive cured.</p>
-        </article>
-        <article style="--pos:50%">
-          <button><span class="photo"></span><span class="meta">WatArrow · 3D printing</span><strong>Aircraft GPS
-              mount</strong><svg>
-              <use href="#arrow" />
-            </svg></button>
-          <p>The aircraft’s GPS needed to stay secure under aerodynamic loads. I modeled a custom mounting clamp in
-            SolidWorks and 3D printed it for the aircraft.</p>
-        </article>
-        <article style="--pos:100%">
-          <button><span class="photo"></span><span class="meta">SignSpec Canada · Structural
-              design</span><strong>Signage systems</strong><svg>
-              <use href="#arrow" />
-            </svg></button>
-          <p>I created SolidWorks models and technical drawings for billboards, pylons, and wall-mounted signs. To study
-            how foundation behavior changed with concrete and reinforcement properties, I ran over 500 LPILE
-            simulations.</p>
-        </article>
-      </div>
-      <small>Project images are concept illustrations.</small>
+      <div class="cards"></div>
     </section>
     <section class="wrap block lower" id="experience">
       <h2>Experience</h2>
       <div>
         <article>
+          <img class="org-logo" src="assets/logos/signspec.png" alt="">
           <div class="meta">SignSpec Canada · Sep – Dec 2026</div>
           <h3>Engineering Design &amp; Analysis Co-op</h3>
           <p>I automated structural checks in Excel for steel posts, base plates, and welded connections and added
             roughly 100 steel sections to the design database.</p>
         </article>
         <article>
+          <img class="org-logo" src="assets/logos/watarrow.svg" alt="">
           <div class="meta">WatArrow · Jun 2026 – Present</div>
           <h3>Structures Member</h3>
           <p>Alongside fuselage design, I tested propeller efficiency at different throttle settings and used ANSYS for
             structural and fluid simulations.</p>
         </article>
         <article>
+          <img class="org-logo" src="assets/logos/signspec.png" alt="">
           <div class="meta">SignSpec Canada · Jan – May 2026</div>
           <h3>SolidWorks Designer</h3>
           <p>I modeled signage systems, updated technical drawings to current design standards, and studied foundation
             behavior in LPILE.</p>
+          <button class="open-drawings" aria-haspopup="dialog" aria-controls="drawings">
+            View engineering drawings <svg aria-hidden="true">
+              <use href="#arrow" />
+            </svg>
+          </button>
         </article>
         <article>
-          <div class="meta">Airboss of America · May – Aug 2025</div>
+          <img class="org-logo" src="assets/logos/airboss.png" alt="">
+          <div class="meta">AirBoss of America · May – Aug 2025</div>
           <h3>Production Worker</h3>
           <p>I tested rubber compounds against customer specifications and coordinated quality inspections with lab
             operators.</p>
@@ -134,21 +161,26 @@
     <section class="wrap block lower" id="about">
       <h2>About me</h2>
       <div>
+        <img class="org-logo" src="assets/logos/uw.png" alt="">
         <h3>University of Waterloo</h3>
         <div class="meta">BASc, Mechanical Engineering · 2024 – 2029 (expected)</div>
-        <p>I’m interested in how a design performs once it leaves the screen. At Waterloo, that’s taken me from modeling
-          aircraft parts to building fixtures and testing propulsion systems with WatArrow.</p>
         <h3>Tools</h3>
         <p>SolidWorks, AutoCAD, ANSYS, MATLAB, Excel, LPILE and 3D printing</p>
       </div>
     </section>
   </main>
   <footer>
-    <div class="wrap row">
-      <a href="mailto:c85lee@uwaterloo.ca">c85lee@uwaterloo.ca <svg>
+    <div class="wrap title-block">
+      <div class="signature"><span>Drawn by</span>Cody Lee</div>
+      <div class="discipline"><span>Discipline</span>Mechanical Engineering</div>
+      <div class="location"><span>Location</span>Waterloo, ON</div>
+      <a class="return" href="#top"><span>Sheet 01 - 01</span>Back to top <svg>
+          <use href="#down" />
+        </svg></a>
+      <a class="email" href="mailto:c85lee@uwaterloo.ca"><span>Email</span>c85lee@uwaterloo.ca <svg>
           <use href="#arrow" />
         </svg></a>
-      <a href="https://www.linkedin.com/in/cody-y-lee/">LinkedIn <svg>
+      <a class="network" href="https://www.linkedin.com/in/cody-y-lee/"><span>Connect</span>LinkedIn <svg>
           <use href="#arrow" />
         </svg></a>
     </div>
@@ -156,6 +188,46 @@
   <dialog aria-labelledby="heading">
     <button class="close" aria-label="Close">×</button>
     <div id="detail"></div>
+  </dialog>
+  <dialog id="drawings" aria-labelledby="sheet-title">
+    <div class="sheet-bar">
+      <div aria-live="polite">
+        <div class="meta">SolidWorks · SignSpec Canada</div>
+        <h2 id="sheet-title"></h2>
+      </div>
+      <button data-action="close" aria-label="Close drawings">×</button>
+    </div>
+    <div class="sheet-view" tabindex="0" role="group" aria-label="Drawing viewport"
+      aria-description="Use plus and minus to zoom and the arrow keys to pan. Press zero to fit the drawing.">
+      <img src="assets/drawings/digital-sign-frame.png" alt="Digital sign frame"
+        aria-description="Front, side and isometric views with a detail of the frame connection." draggable="false">
+      <img src="assets/drawings/illuminated-sign.png" alt="Illuminated sign mounting"
+        aria-description="Section view with enlarged details of the top and bottom fasteners." draggable="false" hidden>
+      <img src="assets/drawings/anchor-bolt-cage.png" alt="Anchor bolt cage and foundation"
+        aria-description="Anchor bolt assembly, ring plate, and reinforced concrete foundation details."
+        draggable="false" hidden>
+      <img src="assets/drawings/sign-support-frame.png" alt="Sign support frame"
+        aria-description="Isometric and dimensioned views showing mounting holes, welds, and connection detail W."
+        draggable="false" hidden>
+    </div>
+    <div class="sheet-tools">
+      <div>
+        <button data-action="prev" aria-label="Previous drawing"><svg>
+            <use href="#down" />
+          </svg></button>
+        <span class="sheet-number"></span>
+        <button data-action="next" aria-label="Next drawing"><svg>
+            <use href="#down" />
+          </svg></button>
+      </div>
+      <small>Drag to pan · Scroll or pinch to zoom</small>
+      <div>
+        <button data-action="out" aria-label="Zoom out">−</button>
+        <output aria-label="Zoom level"></output>
+        <button data-action="in" aria-label="Zoom in">+</button>
+        <button data-action="fit" aria-label="Fit drawing to window">Fit</button>
+      </div>
+    </div>
   </dialog>
 </body>
 
