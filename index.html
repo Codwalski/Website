@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cody Lee — Mechanical Engineering</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+  <script defer src="assets/viewer.js"></script>
+</head>
+
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13" />
+    </symbol>
+    <symbol id="down" viewBox="0 0 24 24">
+      <path d="M12 3v18m-7-7 7 7 7-7" />
+    </symbol>
+    <symbol id="doc" viewBox="0 0 24 24">
+      <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6" />
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" aria-label="Cody Lee home">
+        <svg class="logo" viewBox="0 0 64 40" aria-hidden="true">
+          <path fill="currentColor" d="M39 3H17L7 11 1 30l6 7h21l3-8H11l6-18h19Z" />
+          <path fill="var(--blue)" d="M43 3h10l-9 26h19l-3 8H32Z" />
+        </svg>
+      </a>
+      <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+      <a class="btn" href="mailto:c85lee@uwaterloo.ca">Get in touch <svg>
+          <use href="#arrow" />
+        </svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <div class="label">Mechanical Engineering</div>
+          <h1>Cody Lee<span>.</span></h1>
+          <p>I’m a mechanical engineering student at the University of Waterloo with a focus on structural design,
+            simulation, and prototyping.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View projects <svg>
+                <use href="#down" />
+              </svg></a>
+            <button class="btn" id="resume"><svg>
+                <use href="#doc" />
+              </svg>Résumé</button>
+          </div>
+        </div>
+        <figure id="airframe">
+          <canvas hidden tabindex="0" aria-label="3D aircraft. Drag or use arrow keys to rotate. Press Space to pause or resume spinning."></canvas>
+          <img src="assets/aircraft.png"
+            alt="Concept drawing of a fixed-wing aircraft showing the internal frame and wing ribs">
+        </figure>
+      </div>
+    </section>
+    <section class="wrap block" id="projects">
+      <div class="row">
+        <h2>Selected projects</h2>
+        <div class="views" role="group" aria-label="Project layout">
+          <button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20">
+              <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z" />
+            </svg></button>
+          <button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20">
+              <path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11" />
+            </svg></button>
+        </div>
+      </div>
+      <div class="cards">
+        <article style="--pos:0%">
+          <button><span class="photo"></span><span class="meta">WatArrow · Aircraft structures</span><strong>Fuselage
+              prototype</strong><svg>
+              <use href="#arrow" />
+            </svg></button>
+          <p>I worked with several WatArrow subteams to fit their requirements into a fuselage we could manufacture on a
+            short timeline. I also designed and printed a fixture to hold the carbon-fiber skeleton in place while the
+            adhesive cured.</p>
+        </article>
+        <article style="--pos:50%">
+          <button><span class="photo"></span><span class="meta">WatArrow · 3D printing</span><strong>Aircraft GPS
+              mount</strong><svg>
+              <use href="#arrow" />
+            </svg></button>
+          <p>The aircraft’s GPS needed to stay secure under aerodynamic loads. I modeled a custom mounting clamp in
+            SolidWorks and 3D printed it for the aircraft.</p>
+        </article>
+        <article style="--pos:100%">
+          <button><span class="photo"></span><span class="meta">SignSpec Canada · Structural
+              design</span><strong>Signage systems</strong><svg>
+              <use href="#arrow" />
+            </svg></button>
+          <p>I created SolidWorks models and technical drawings for billboards, pylons, and wall-mounted signs. To study
+            how foundation behavior changed with concrete and reinforcement properties, I ran over 500 LPILE
+            simulations.</p>
+        </article>
+      </div>
+      <small>Project images are concept illustrations.</small>
+    </section>
+    <section class="wrap block lower" id="experience">
+      <h2>Experience</h2>
+      <div>
+        <article>
+          <div class="meta">SignSpec Canada · Sep – Dec 2026</div>
+          <h3>Engineering Design &amp; Analysis Co-op</h3>
+          <p>I automated structural checks in Excel for steel posts, base plates, and welded connections and added
+            roughly 100 steel sections to the design database.</p>
+        </article>
+        <article>
+          <div class="meta">WatArrow · Jun 2026 – Present</div>
+          <h3>Structures Member</h3>
+          <p>Alongside fuselage design, I tested propeller efficiency at different throttle settings and used ANSYS for
+            structural and fluid simulations.</p>
+        </article>
+        <article>
+          <div class="meta">SignSpec Canada · Jan – May 2026</div>
+          <h3>SolidWorks Designer</h3>
+          <p>I modeled signage systems, updated technical drawings to current design standards, and studied foundation
+            behavior in LPILE.</p>
+        </article>
+        <article>
+          <div class="meta">Airboss of America · May – Aug 2025</div>
+          <h3>Production Worker</h3>
+          <p>I tested rubber compounds against customer specifications and coordinated quality inspections with lab
+            operators.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block lower" id="about">
+      <h2>About me</h2>
+      <div>
+        <h3>University of Waterloo</h3>
+        <div class="meta">BASc, Mechanical Engineering · 2024 – 2029 (expected)</div>
+        <p>I’m interested in how a design performs once it leaves the screen. At Waterloo, that’s taken me from modeling
+          aircraft parts to building fixtures and testing propulsion systems with WatArrow.</p>
+        <h3>Tools</h3>
+        <p>SolidWorks, AutoCAD, ANSYS, MATLAB, Excel, LPILE and 3D printing</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <a href="mailto:c85lee@uwaterloo.ca">c85lee@uwaterloo.ca <svg>
+          <use href="#arrow" />
+        </svg></a>
+      <a href="https://www.linkedin.com/in/cody-y-lee/">LinkedIn <svg>
+          <use href="#arrow" />
+        </svg></a>
+    </div>
+  </footer>
+  <dialog aria-labelledby="heading">
+    <button class="close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </dialog>
+</body>
+
+</html>
