@@ -39,9 +39,9 @@
         switchLight();
         return;
       }
-      const bounds = lamp.getBoundingClientRect();
-      page.style.setProperty('--light-x', bounds.left + bounds.width * .39 + 'px');
-      page.style.setProperty('--light-y', bounds.top + bounds.height * .56 + 'px');
+      const bounds = lamp.querySelector('.glass').getBoundingClientRect();
+      page.style.setProperty('--light-x', bounds.left + bounds.width / 2 + 'px');
+      page.style.setProperty('--light-y', bounds.top + bounds.height / 2 + 'px');
       document.startViewTransition(switchLight);
     }
 

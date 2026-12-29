@@ -4,33 +4,46 @@
   --pull: 0;
   position:relative;
   z-index:2;
-  width:64px;
+  display:flex; align-items:center; gap:7px; white-space:nowrap;
   height:84px;
   cursor:grab;
   user-select:none;
   touch-action:none;
   color:#213953;
 }
-#lamp svg { display:block; width:100%; height:100%; overflow:visible; pointer-events:none }
+#lamp svg { width:36px; height:84px; overflow:visible; pointer-events:none; stroke-width:1.65 }
+#lamp span {
+  font:14px 'Courier New',monospace;
+  letter-spacing:.045em;
+  transform:translateY(5px) rotate(-2deg);
+  opacity:.8;
+}
 #lamp:active { cursor:grabbing }
-#lamp .socket { fill:currentColor }
-#lamp .glass { fill:url(#lit-glass); filter:drop-shadow(0 0 9px #ffb72aa8) }
-#lamp .rays { stroke:#eb8118; stroke-width:2.3 }
-#lamp .filament { stroke:#ac5705; stroke-width:1.6 }
-#lamp .chain { transform-origin:53px 28px; transform:scaleY(calc(1 + var(--pull) / 32)) }
+#lamp .glass { fill:#ffce6d99 }
+#lamp .pencil { opacity:.6; stroke-width:.85 }
+#lamp .rays { stroke:#cf761d; stroke-width:1.45 }
+#lamp .filament { stroke-width:1.15 }
+#lamp .chain { stroke-width:1.25; transform-origin:18px 0; transform:scaleY(calc(1 + var(--pull) / 36)) }
 #lamp .handle { transform:translateY(calc(var(--pull) * 1px)) }
-#lamp .bulb { transform-origin:25px 18px }
-#lamp:active .bulb { transform:rotate(5deg) }
+#lamp .bulb { transform-origin:18px 36px }
+#lamp:active .bulb { transform:rotate(8deg) }
 @media (hover:hover) {
   #lamp:hover:not(:active):not(.pulling) { --pull:4 }
-  #lamp:hover .handle circle { stroke:var(--accent) }
+  #lamp:hover span { opacity:1 }
 }
 @media (max-width:960px) {
-  .bar nav { margin-left:42px }
+  .bar nav { margin-left:12px }
 }
 @media (max-width:760px) {
   .bar nav { margin-left:0 }
-  #lamp { height:68px; width:52px; margin:-15px 0 -11px }
+  #lamp { height:68px; margin:-15px 0 -11px; gap:3px }
+  #lamp svg { width:30px; height:68px }
+  #lamp span { font-size:12px }
+}
+@media (max-width:380px) {
+  .header-tools { gap:8px }
+  .header-tools .btn { padding:0 9px; gap:5px; font-size:13px }
+  #lamp span { font-size:11px }
 }
 
 @media screen and (prefers-reduced-motion:no-preference) {
@@ -69,7 +82,6 @@
   [data-theme="dark"] #lamp .glass { fill:#243b55; filter:none }
   [data-theme="dark"] #lamp .rays { opacity:0 }
   [data-theme="dark"] #lamp .filament { stroke:#a7c2e3 }
-  [data-theme="dark"] #lamp .socket { fill:#395471 }
   [data-theme="dark"] .hero {
     background:radial-gradient(ellipse at 75% 50%,#548cca42,transparent 60%),
       linear-gradient(110deg,#09172875,#1338634a);
