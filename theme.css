@@ -1,0 +1,109 @@
+.header-tools { display:flex; align-items:center; gap:clamp(14px,2vw,32px) }
+.bar nav { margin-left:clamp(112px,12vw,178px) }
+#lamp {
+  --pull: 0;
+  position:relative;
+  z-index:2;
+  width:64px;
+  height:84px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  color:#213953;
+}
+#lamp svg { display:block; width:100%; height:100%; overflow:visible; pointer-events:none }
+#lamp:active { cursor:grabbing }
+#lamp .socket { fill:currentColor }
+#lamp .glass { fill:url(#lit-glass); filter:drop-shadow(0 0 9px #ffb72aa8) }
+#lamp .rays { stroke:#eb8118; stroke-width:2.3 }
+#lamp .filament { stroke:#ac5705; stroke-width:1.6 }
+#lamp .chain { transform-origin:53px 28px; transform:scaleY(calc(1 + var(--pull) / 32)) }
+#lamp .handle { transform:translateY(calc(var(--pull) * 1px)) }
+#lamp .bulb { transform-origin:25px 18px }
+#lamp:active .bulb { transform:rotate(5deg) }
+@media (hover:hover) {
+  #lamp:hover:not(:active):not(.pulling) { --pull:4 }
+  #lamp:hover .handle circle { stroke:var(--accent) }
+}
+@media (max-width:960px) {
+  .bar nav { margin-left:42px }
+}
+@media (max-width:760px) {
+  .bar nav { margin-left:0 }
+  #lamp { height:68px; width:52px; margin:-15px 0 -11px }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  #lamp :is(.bulb,.chain,.handle) { transition:transform .5s cubic-bezier(.24,1.7,.35,1) }
+  #lamp:active :is(.chain,.handle) { transition:none }
+  #lamp.pulling :is(.chain,.handle) { transition:transform .14s ease-in }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation:none;
+    mix-blend-mode:normal;
+  }
+  ::view-transition-new(root) { animation:light-spread .5s cubic-bezier(.34,.08,.28,1) both }
+  @keyframes light-spread {
+    from { clip-path:circle(0 at var(--light-x) var(--light-y)) }
+    to { clip-path:circle(145vmax at var(--light-x) var(--light-y)) }
+  }
+}
+
+/* Keep the original paper palette for printing and for technical drawings. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --ink:#edf5ff;
+    --blue:#86baff;
+    --line:#304860;
+    --rule:#415e80;
+    --accent:#ff873f;
+    --surface:#11263e;
+    --muted:#b7cbe1;
+    --active:#225fcb;
+  }
+  [data-theme="dark"] body {
+    --grid-line:#86baff14;
+    background-color:#091728;
+  }
+  [data-theme="dark"] #lamp { color:#a7c2e3 }
+  [data-theme="dark"] #lamp .glass { fill:#243b55; filter:none }
+  [data-theme="dark"] #lamp .rays { opacity:0 }
+  [data-theme="dark"] #lamp .filament { stroke:#a7c2e3 }
+  [data-theme="dark"] #lamp .socket { fill:#395471 }
+  [data-theme="dark"] .hero {
+    background:radial-gradient(ellipse at 75% 50%,#548cca42,transparent 60%),
+      linear-gradient(110deg,#09172875,#1338634a);
+  }
+  [data-theme="dark"] #airframe img { mix-blend-mode:screen; filter:invert(1) hue-rotate(170deg) }
+  [data-theme="dark"] :is(p,.summary,.parts,.sheet-tools small,.views button) { color:var(--muted) }
+  [data-theme="dark"] :is(.btn,.views,.close,dialog),
+  [data-theme="dark"] #drawings,
+  [data-theme="dark"] #drawings button {
+    background-color:var(--surface);
+    border-color:var(--rule);
+  }
+  [data-theme="dark"] :is(.btn,.controls button,.views button):hover {
+    background:#1b3859;
+    border-color:var(--blue);
+  }
+  [data-theme="dark"] :is(.btn.primary,.views button[aria-pressed=true]) {
+    background:var(--active);
+    border-color:#4285ef;
+    color:white;
+  }
+  [data-theme="dark"] .btn.primary:hover { background:#306dd9 }
+  [data-theme="dark"] [data-layout=sheets] .cards button {
+    background:var(--surface);
+    box-shadow:0 5px 0 #1f3a57;
+  }
+  [data-theme="dark"] .card-body svg { background:#203e60 }
+  [data-theme="dark"] .cards button:is(:hover,:focus-visible) svg { background:var(--active) }
+  [data-theme="dark"] [data-layout=sheets] .parts { background:#0e2034 }
+  [data-theme="dark"] :is(.parts,.parts span + span,#experience article + article) { border-color:var(--line) }
+  [data-theme="dark"] .sketch { stroke:#bedaef }
+  [data-theme="dark"] .sketch .flow { stroke:#87bafa }
+  [data-theme="dark"] .blueprint { stroke:#9ccfff }
+  [data-theme="dark"] footer { background-color:#061220 }
+  [data-theme="dark"] .org-logo { outline:1px solid var(--rule) }
+}
+@media print { #lamp { display:none } }

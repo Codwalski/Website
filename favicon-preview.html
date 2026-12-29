@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cody Lee — Mechanical Engineering</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon-options/blueprint.svg">
+<style>
+@font-face{font-family:Space;src:url(assets/fonts/space-grotesk.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#0b1b35;font:16px Space,Arial;background:#f5f9ff}
+main{max-width:1260px;min-width:1000px;margin:auto;padding:34px}
+header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+h1{font-size:30px;letter-spacing:-1.4px;margin:0}
+p{font-size:14px;color:#435b7b;margin:0}
+section{display:grid;grid-template-columns:repeat(6,1fr)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.options{padding:0 12px;margin-bottom:28px}
+.options button{display:grid;justify-items:center;gap:10px;padding:20px 0;border:1px solid #d6e1ef;margin-left:-1px;background:white}
+.options img{width:64px;height:64px;margin-bottom:9px}
+small{color:#155ce2;font:600 13px Consolas,monospace}
+.options button:hover{background:#edf4ff}
+.options button[aria-pressed=true]{box-shadow:inset 0 -3px #155ce2}
+.strip{background:#e2e7ee;padding:9px 12px 0;border-radius:13px 13px 0 0;border-bottom:14px solid white;margin:9px 0 20px}
+.strip button{display:flex;align-items:center;gap:9px;font:13px 'Segoe UI',Arial;height:38px;padding:0 12px;min-width:0;position:relative}
+.strip button+button:before{content:'';position:absolute;left:0;height:18px;border-left:1px solid #8995a46b}
+.strip button[aria-pressed=true]:before,.strip button[aria-pressed=true]+button:before{display:none}
+.strip button[aria-pressed=true]{background:white;border-radius:12px 12px 0 0}
+.strip img{width:16px;height:16px}
+.strip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+.strip b{font:17px Arial}
+.dark{background:#202124;color:#f1f3f4;border-color:#393b3e}
+.dark button[aria-pressed=true]{background:#393b3e}
+</style>
+<main>
+<header><h1>Cody Lee · Tab icons</h1><p>Choose an icon to try it in this browser tab.</p></header>
+<section class="options"></section>
+<small>LIGHT · 16 PX</small>
+<section class="strip"></section>
+<small>DARK · 16 PX</small>
+<section class="strip dark"></section>
+</main>
+<script>
+const names=['CL Monogram','Aircraft','Gear','CAD Cube','Compass','CL Blueprint'];
+const files=['monogram','aircraft','gear','cube','compass','blueprint'];
+function choose(i){
+  document.querySelector('link').href='assets/favicon-options/'+files[i]+'.svg';
+  document.querySelectorAll('section').forEach(row=>Array.from(row.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j)));
+}
+document.querySelectorAll('section').forEach(row=>names.forEach((name,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label',name);
+  b.innerHTML='<img alt="" src="assets/favicon-options/'+files[i]+'.svg">'+(row.classList.contains('options')?'<small>0'+(i+1)+'</small><strong>'+name+'</strong>':'<span>'+document.title+'</span><b>×</b>');
+  b.onclick=()=>choose(i);
+  row.append(b);
+}));
+choose(5);
+</script>
+</html>

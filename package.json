@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild viewer.js --bundle --loader:.glb=binary --minify --outfile=assets/viewer.js"
+    "build": "esbuild viewer.js --bundle --loader:.glb=binary --minify --outfile=assets/viewer.js && node build-site.mjs"
   },
   "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
 }
