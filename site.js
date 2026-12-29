@@ -153,18 +153,6 @@ if ('IntersectionObserver' in window) {
     .forEach(el => observer.observe(el));
 }
 
-document.querySelector('#resume')?.addEventListener('click', () => {
-  detail.innerHTML = `<h2 id="heading">Cody Lee</h2>
-    <a href="mailto:c85lee@uwaterloo.ca">c85lee@uwaterloo.ca</a>
-    <button class="btn primary">Print - Save PDF</button>`;
-  detail.querySelector('button').onclick = () => window.print();
-  for (const id of ['about', 'experience']) {
-    const section = document.getElementById(id);
-    if (id === 'experience') detail.append(section.querySelector('h2').cloneNode(true));
-    detail.append(section.lastElementChild.cloneNode(true));
-  }
-  dialog.showModal();
-});
 dialog.onclose = () => {
   galleryCard = null;
   dialog.style.removeProperty('--card-transform');

@@ -18,7 +18,7 @@
   transform:translateY(5px) rotate(-2deg);
   opacity:.8;
 }
-#lamp:active { cursor:grabbing }
+#lamp.dragging { cursor:grabbing }
 #lamp .glass { fill:#ffce6d99 }
 #lamp .pencil { opacity:.6; stroke-width:.85 }
 #lamp .rays { stroke:#cf761d; stroke-width:1.45 }
@@ -26,9 +26,8 @@
 #lamp .chain { stroke-width:1.25; transform-origin:18px 0; transform:scaleY(calc(1 + var(--pull) / 36)) }
 #lamp .handle { transform:translateY(calc(var(--pull) * 1px)) }
 #lamp .bulb { transform-origin:18px 36px }
-#lamp:active .bulb { transform:rotate(8deg) }
+#lamp.dragging .bulb { transform:rotate(4deg) }
 @media (hover:hover) {
-  #lamp:hover:not(:active):not(.pulling) { --pull:4 }
   #lamp:hover span { opacity:1 }
 }
 @media (max-width:960px) {
@@ -48,7 +47,7 @@
 
 @media screen and (prefers-reduced-motion:no-preference) {
   #lamp :is(.bulb,.chain,.handle) { transition:transform .5s cubic-bezier(.24,1.7,.35,1) }
-  #lamp:active :is(.chain,.handle) { transition:none }
+  #lamp.dragging :is(.chain,.handle) { transition:none }
   #lamp.pulling :is(.chain,.handle) { transition:transform .14s ease-in }
   ::view-transition-old(root), ::view-transition-new(root) {
     animation:none;

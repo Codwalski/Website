@@ -1,5 +1,6 @@
 (() => {
   const lamp = document.querySelector('#lamp');
+  const cord = lamp.querySelector('svg');
   const page = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let drag = null;
@@ -8,7 +9,7 @@
   function updateLabel() {
     const dark = page.dataset.theme === 'dark';
     lamp.setAttribute('aria-checked', dark);
-    lamp.title = 'Click or pull for ' + (dark ? 'light' : 'dark') + ' theme';
+    lamp.title = 'Click or drag up or down for ' + (dark ? 'light' : 'dark') + ' theme';
   }
 
   function switchLight() {
@@ -22,15 +23,14 @@
   }
 
   function release() {
-    lamp.classList.remove('pulling');
+    lamp.classList.remove('pulling', 'dragging');
     lamp.style.removeProperty('--pull');
     drag = null;
   }
 
-  function toggle() {
+  function toggle(pulled = false) {
     if (pending) return;
     pending = true;
-    const pulled = drag && drag.distance > 10;
     drag = null;
 
     function activate() {
@@ -55,17 +55,25 @@
   }
 
   lamp.onpointerdown = event => {
-    if (pending || !event.isPrimary || event.button !== 0) return;
+    if (pending || drag || !event.isPrimary || event.button !== 0) return;
     lamp.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, y: event.clientY, distance: 0 };
+    // Convert screen pixels to drawing units so the bulb follows the finger on mobile too.
+    const scale = cord.viewBox.baseVal.height / cord.getBoundingClientRect().height;
+    drag = { id: event.pointerId, y: event.clientY, scale, moved: false };
+    lamp.classList.add('dragging');
   };
   lamp.onpointermove = event => {
     if (drag?.id !== event.pointerId) return;
-    drag.distance = Math.max(0, Math.min(34, event.clientY - drag.y));
-    lamp.style.setProperty('--pull', drag.distance);
+    const distance = event.clientY - drag.y;
+    if (Math.abs(distance) > 6) drag.moved = true;
+    lamp.style.setProperty('--pull', Math.max(-31, Math.min(100, distance * drag.scale)));
   };
   lamp.onpointerup = event => {
-    if (drag?.id === event.pointerId) toggle();
+    if (drag?.id !== event.pointerId) return;
+    const pulled = Math.abs(event.clientY - drag.y) >= 12;
+    // Drag back to the resting position to cancel without flipping the switch.
+    if (drag.moved && !pulled) release();
+    else toggle(pulled);
   };
   lamp.onlostpointercapture = event => {
     if (drag?.id === event.pointerId) release();
