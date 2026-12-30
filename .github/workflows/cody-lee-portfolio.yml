@@ -15,7 +15,10 @@ concurrency:
 jobs:
   portfolio:
     if: github.repository == 'Codwalski/Website' && github.ref == 'refs/heads/main' && !github.event.deleted
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,7 +37,7 @@ jobs:
           mkdir -p .vercel/output
           cp -R public .vercel/output/static
           echo '{"version":3}' > .vercel/output/config.json
-          npm install --global vercel@69.11.1
+          npm install --prefix "$RUNNER_TEMP/vercel-cli" vercel@69.11.1
 
       - name: Publish to the portfolio project
         env:
@@ -43,9 +46,7 @@ jobs:
           VERCEL_PROJECT_ID: ${{ secrets.PORTFOLIO_VERCEL_PROJECT_ID }}
         run: |
           if [[ -z "$VERCEL_TOKEN" || -z "$VERCEL_ORG_ID" || -z "$VERCEL_PROJECT_ID" ]]; then
-            echo "::notice::Build passed. Deployment skipped until the three PORTFOLIO_VERCEL secrets are configured."
-            echo "Built only. Missing portfolio deployment secrets." >> "$GITHUB_STEP_SUMMARY"
-            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
-            exit 0
+            echo "::error::Missing portfolio deployment secrets."
+            exit 1
           fi
-          vercel deploy --prebuilt --prod --yes
+          "$RUNNER_TEMP/vercel-cli/node_modules/.bin/vercel" deploy --prebuilt --prod --yes --meta "sourceCommit=$GITHUB_SHA"
