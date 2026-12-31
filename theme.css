@@ -101,6 +101,7 @@
     color:white;
   }
   [data-theme="dark"] .btn.primary:hover { background:#306dd9 }
+  [data-theme="dark"] .hero-skills span { background:var(--surface) }
   [data-theme="dark"] [data-layout=sheets] .cards button {
     background:var(--surface);
     box-shadow:0 5px 0 #1f3a57;
