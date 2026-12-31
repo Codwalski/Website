@@ -38,24 +38,49 @@
       <path class="hand" d="M36 18q-10 24 6 9 5 11 11-6m3 12 4-4-1 9M260 156q-10 24 6 9 5 11 11-6m2 8q9-8 7-1l-8 8 8-1"/>
     </g>`;
 
-  const beam = `
-    <g transform="rotate(3 150 110)">
-      <path d="M39 18L37 112M42 40Q151 39 252 40L251 52L37 53"/>
-      <path class="light" d="M40 24L22 42m18-5L19 58m21-6L20 73m18-6L18 88m21-7-20 21m19-7-18 19M39 50l209 1"/>
-      <path class="guide" d="M26 46L281 45M38 104l-1 38m213-30 1 35"/>
-      <path d="M252 4L251 37 244 22M251 37L258 21M270 26l4-23 15-1m-17 12 13-1"/>
-      <path class="flow" d="M39 53Q146 52 250 96L248 108Q147 67 39 65"/>
-      <path class="light" d="M83 67l11-11m-3 12 11-11m-3 12 11-11m-2 12 11-10m-2 12 10-11m-2 12 10-10m-1 12 10-10m-2 12 11-10m-2 12 10-10"/>
-      <path d="M265 54l-1 42m-4-32 5-11 4 11m-10 21 5 11 5-10"/>
-      <path class="hand" d="M289 58Q271 55 283 67C297 82 269 90 277 74Q280 68 286 70"/>
-      <path class="light" d="M37 126l91 1m27-1 96-1m-201-4-13 5 14 4m186-9 14 4-13 5"/>
-      <path class="hand" d="M142 115l-5 18 12-1"/>
-    </g>
-    <!-- Tip deflection -->
-    <g class="hand" transform="translate(78 166) rotate(-5)">
-      <path d="M22 4C1-2 14 12 17 17C29 36-5 43 6 25Q10 18 18 20M34 17l17-2m-18 9 17-1"/>
-      <path d="M76 10l5-20 15-1M79 0l12-1M104-9L100 9l14-1M117-12q13-6 3 2 11-1-2 6"/>
-      <path d="M62 18l78-5M75 26q18-9 5 4 12 2-6 11M110 23l-12 1-5 17 14-2m-11-7 11-2M116 23l14-2m-8 2-4 15m-8 2 16-2"/>
+  // Exploded hex bolt, flat washer, and hex nut along a shared centerline.
+  const bolt = `
+    <g transform="rotate(-7 150 108)">
+      <g class="guide">
+        <path d="M14 104H288"/>
+        <path d="M76 54V32 M188 86V32"/>
+      </g>
+      <!-- Length dimension line above the shank -->
+      <g class="light">
+        <path d="M76 40H122 M142 40H188 M83 37L76 40L83 43 M181 37L188 40L181 43"/>
+      </g>
+      <path class="hand" d="M129 33L126 46H136"/>
+      <!-- Hex bolt head (side 3/4 view) -->
+      <path d="M44 60H76 V148H44 M38 82H76 M38 126H76"/>
+      <path d="M44 60Q32 71 38 82Q30 104 38 126Q32 137 44 148"/>
+      <g class="light">
+        <path d="M42 134l10-8 M48 141l15-12 M56 146l16-13 M67 146l7-6"/>
+      </g>
+      <!-- Unthreaded shank -->
+      <path d="M76 84H118 M76 124H118"/>
+      <path class="light" d="M81 91H114"/>
+      <!-- Right-hand threaded section and chamfered tip -->
+      <path d="M118 84L123 89L128 84L133 89L138 84L143 89L148 84L153 89L158 84L163 89L168 84L173 89L178 84L183 89"/>
+      <path d="M118 119L123 124L128 119L133 124L138 119L143 124L148 119L153 124L158 119L163 124L168 119L173 124L178 119L183 124"/>
+      <path d="M183 89L188 94V114L183 124"/>
+      <path d="M128 84L123 124 M138 84L133 124 M148 84L143 124 M158 84L153 124 M168 84L163 124 M178 84L173 124"/>
+      <g class="light">
+        <path d="M118 84V119 M123 89L118 119 M133 89L128 119 M143 89L138 119 M153 89L148 119 M163 89L158 119 M173 89L168 119 M183 89L178 119"/>
+      </g>
+      <!-- Exploded flat washer -->
+      <path d="M206 72C215 72 215 136 206 136C197 136 197 72 206 72"/>
+      <path d="M211 72C220 72 220 136 211 136 M206 72H211 M206 136H211"/>
+      <path class="light" d="M206 85C211 85 211 123 206 123C201 123 201 85 206 85"/>
+      <!-- Exploded hex nut -->
+      <path d="M238 62H268 M238 82H268 M238 126H268 M238 146H268"/>
+      <path d="M238 62Q230 72 234 82Q228 104 234 126Q230 136 238 146"/>
+      <path d="M268 62Q276 72 272 82Q278 104 272 126Q276 136 268 146"/>
+      <g class="light">
+        <path d="M238 134l10-8 M244 142l16-13 M254 145l14-11"/>
+      </g>
+      <!-- Blue assembly and tightening motion arcs -->
+      <path class="flow" d="M226 164Q254 184 278 156 L268 157 M278 156L275 166"/>
+      <path class="flow" d="M264 46Q244 36 226 48 L235 48 M226 48L230 40"/>
     </g>`;
 
   const grad = `
@@ -162,7 +187,7 @@
     });
   }
 
-  insert('experience', 'beam', beam);
+  insert('experience', 'bolt', bolt);
   insert('experience', 'gears', gears);
   insert('about', 'grad', grad);
   insert('projects', 'frame', frame, '710 25 255 300');
