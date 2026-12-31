@@ -1,31 +1,41 @@
 // Decorative notebook drawings. Each path is a pen stroke or a set of hatch marks.
 (() => {
-  const wing = `
-    <g transform="rotate(-4 150 100)">
-      <g class="guide">
-        <path d="M8 89L289 121 M27 108L272 87"/>
-        <path d="M29 70L42 122 M254 86L258 132"/>
-      </g>
-      <path d="M257 117C192 96 123 60 62 73C23 81 30 100 52 102Q146 106 259 117"/>
-      <path class="light" d="M253 116C169 90 118 63 62 75Q35 81 36 93M49 104Q140 105 252 118"/>
-      <path class="light" d="M42 99l7-13m-2 15l11-20m-4 21l14-24m-7 24l9-15m-1 15l6-11m1 11l5-8m2 8l4-7m2 7l3-5m3 6l3-5"/>
-      <g class="flow">
-        <path d="M7 68C89 4 181 81 292 101"/>
-        <path d="M6 84C78 17 182 91 289 113"/>
-        <path d="M6 101C61 128 196 111 288 124"/>
-        <path d="M18 124Q52 138 278 136"/>
-        <path d="M147 48l11 8-12 2m36 20 10 8-11 1m-63 26 11 5-12 4m59 10 11 5-11 4"/>
-      </g>
-      <path d="M100 88Q98 59 101 9L94 26M101 9L107 27M114 10l-2 17 12-1"/>
-    </g>
-    <!-- L = 1/2 rho V² S C_L -->
-    <g class="hand" transform="translate(44 161) rotate(-3)">
-      <path d="M8 1Q6 13 1 25L19 23M27 12l16-2m-17 9 16-2"/>
-      <path d="M60 0l6-5-2 12M52 13l21-3M55 21q11-13 11-2 0 3-12 10l13-2"/>
-      <path d="M79 31Q82 3 91 7C104 13 85 31 82 19M104 2l3 22 17-26"/>
-      <path d="M126 1q10-12 9-4 0 3-11 10l11-2"/>
-      <path d="M165 4C167-5 138 7 151 12C175 19 141 30 144 21"/>
-      <path d="M194 6C200-9 168 7 173 21Q176 28 190 18M198 17l-3 14 11-2"/>
+  // Two pitch circles at the same module, with one gear offset by half a tooth.
+  function gear(x, y, teeth, phase) {
+    const radius = teeth * 4;
+    function point(angle, r) {
+      const a = phase + angle * 2 * Math.PI / teeth;
+      return [x + Math.cos(a) * r, y + Math.sin(a) * r].map(v => v.toFixed(2)).join(' ');
+    }
+    const outline = [];
+    for (let i = 0; i < teeth; i++) {
+      for (const [offset, depth] of [[-.34,-9],[-.17,7],[.17,7],[.34,-9]]) {
+        outline.push(point(i + offset, radius + depth));
+      }
+    }
+    let spokes = '';
+    for (let i = 0; i < teeth / 2; i++) {
+      const [cx, cy] = point(i * 2, radius * .56).split(' ');
+      spokes += `<circle cx="${cx}" cy="${cy}" r="${radius * .15}"/>`;
+    }
+    return `<g>
+      <circle class="guide" cx="${x}" cy="${y}" r="${radius}"/>
+      <path d="M${outline.join('L')}Z"/>
+      <circle class="light" cx="${x}" cy="${y}" r="${radius - 13}"/>
+      <circle cx="${x}" cy="${y}" r="${radius * .3}"/>
+      <circle cx="${x}" cy="${y}" r="${radius * .19}"/>
+      <g class="light">${spokes}</g>
+    </g>`;
+  }
+
+  const gears = `
+    <g transform="rotate(-19 143 98)">
+      <path class="guide" d="M7 98L280 98M95 11L95 185M207 41L207 160"/>
+      ${gear(95, 98, 16, 0)}
+      ${gear(207, 98, 12, Math.PI / 12)}
+      <path class="light" d="M32 140Q60 189 124 171M227 43Q271 57 265 112"/>
+      <path class="flow" d="M26 54Q60 4 123 20L112 11m11 9-15 5M177 151Q219 176 258 132L242 137m16-5-5 16"/>
+      <path class="hand" d="M36 18q-10 24 6 9 5 11 11-6m3 12 4-4-1 9M260 156q-10 24 6 9 5 11 11-6m2 8q9-8 7-1l-8 8 8-1"/>
     </g>`;
 
   const beam = `
@@ -153,7 +163,7 @@
   }
 
   insert('experience', 'beam', beam);
-  insert('experience', 'wing', wing);
+  insert('experience', 'gears', gears);
   insert('about', 'grad', grad);
   insert('projects', 'frame', frame, '710 25 255 300');
   insert('experience', 'mount', mount, '540 35 185 245');

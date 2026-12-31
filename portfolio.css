@@ -319,7 +319,7 @@ h1 span { color: var(--accent) }
 .sketch .light { stroke-width: 1.4; opacity: .72 }
 .sketch .flow { stroke: #305fa2; stroke-width: 1.65 }
 .sketch .hand { stroke-width: 2.2 }
-.wing { top: 21% }
+.gears { top: 21% }
 .beam { top: 56% }
 #about { padding-top: 24px; padding-bottom: 96px }
 .grad { top: 34% }
