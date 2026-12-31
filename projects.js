@@ -18,7 +18,7 @@ const projects = [
   },
   {
     folder: 'gauges',
-    title: 'Custom gauge cluster',
+    title: 'Custom Gauge Cluster',
     summary: 'Three pillar-mounted gauges for temperature, pressure and voltage.',
     category: 'Automotive - Electrical',
     spec: 'Three gauges',
@@ -35,7 +35,7 @@ const projects = [
   {
     folder: 'fea',
     title: 'Finite Element Analysis',
-    summary: 'Predicting where a motor mount flexes under load, down to 0.34 mm.',
+    summary: 'Analyzing various motor mount designs under expected load conditions using ANSYS Mechanical.',
     category: 'WatArrow - Simulation',
     spec: 'Ansys Mechanical',
     description: 'Performed Finite Element Analysis (FEA) in ANSYS Mechanical to see how the different mounts would flex under expected load.',
