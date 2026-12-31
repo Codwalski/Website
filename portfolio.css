@@ -14,7 +14,7 @@
 
 h1 { letter-spacing: -.07em }
 h1 span { color: var(--accent) }
-.label:before, .signature:after {
+.label:before {
   background: repeating-linear-gradient(-60deg,var(--accent) 0 4px,transparent 4px 8px);
   height: 12px;
 }
@@ -220,31 +220,38 @@ h1 span { color: var(--accent) }
 .controls button:first-child svg { transform: rotate(90deg) }
 .controls button:last-child svg { transform: rotate(-90deg) }
 
-/* Drawing title block */
+/* Drawing title strip */
 .title-block {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr 1fr;
-  grid-template-areas: 'name field location top' 'name email email network';
-  border: solid #6480a7;
+  grid-template-columns: 1.2fr .85fr 1.35fr .75fr;
+  margin-top: -1px;
+  position: relative;
+  z-index: 1;
+  background: #f8fbff;
+  border: solid var(--rule);
   border-width: 1px 0 0 1px;
 }
-.title-block > * { padding: 16px 22px; border: solid #6480a7; border-width: 0 1px 1px 0 }
-.title-block span { display: block; color: #a5c7f5; font: var(--technical); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px }
-.signature { grid-area: name; font-size: clamp(26px,3vw,40px); letter-spacing: -.05em; align-content: center }
-.signature:after { content: ''; display: block; width: 52px; margin-top: 16px }
-.discipline { grid-area: field }
-.location { grid-area: location }
-.return { grid-area: top }
-.return svg { transform: rotate(180deg) }
-.email { grid-area: email }
-.network { grid-area: network }
+.title-block > * {
+  display: block;
+  padding: 16px 22px;
+  border: solid var(--rule);
+  border-width: 0 1px 1px 0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.title-block a { transition: background .2s, color .2s }
+.title-block a:hover { background: #edf4ff; color: var(--blue) }
+.title-block span { display: block; color: var(--blue); font: var(--technical); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px }
+.title-block svg { width: 14px; height: 14px; margin-left: 4px; vertical-align: -2px; color: var(--blue) }
 
 @media (max-width: 960px) {
   .card-body { padding: 14px }
   .card-body .meta { font-size: 10px }
   .card-body strong { font-size: 18px }
   .parts span { padding: 9px 12px }
-  .title-block > * { padding: 14px }
+  .title-block > * { padding: 14px 16px }
 }
 @media (max-width: 760px) {
   .cards { grid-template-columns: 1fr; gap: 24px; margin-top: 22px }
@@ -262,17 +269,12 @@ h1 span { color: var(--accent) }
   .split:after,.block:after { right: -12px }
   .gallery #detail h2 { font-size: 24px }
   .controls { gap: 8px }
-  .title-block {
-    grid-template-columns: 1.5fr 1fr;
-    grid-template-areas: 'name top' 'field location' 'email network';
-  }
-  .title-block > * { padding: 12px; overflow-wrap: anywhere }
-  .signature:after { display: none }
-  .return { align-content: center }
+  .title-block { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .title-block > * { padding: 12px 14px; white-space: normal; overflow-wrap: anywhere }
 }
 @media (prefers-reduced-motion:no-preference) {
   .label:before, .drawn .dimension { transform-origin: left; animation: trace .8s ease-out }
-  .cards button.drawn, .lower :is(article,div).drawn, .title-block.drawn {
+  .cards button.drawn, .lower :is(article,div).drawn {
     animation: settle .85s cubic-bezier(.2,.65,.25,1) backwards;
   }
   .drawn .org-logo { animation: draft-logo .75s ease-out }
