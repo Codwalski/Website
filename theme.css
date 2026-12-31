@@ -108,7 +108,7 @@
   [data-theme="dark"] .card-body svg { background:#203e60 }
   [data-theme="dark"] .cards button:is(:hover,:focus-visible) svg { background:var(--active) }
   [data-theme="dark"] [data-layout=sheets] .parts { background:#0e2034 }
-  [data-theme="dark"] :is(.parts,.parts span + span,#experience article + article) { border-color:var(--line) }
+  [data-theme="dark"] :is(.parts,.parts span + span,.lower article + article) { border-color:var(--line) }
   [data-theme="dark"] .sketch { stroke:#bedaef }
   [data-theme="dark"] .sketch .flow { stroke:#87bafa }
   [data-theme="dark"] .blueprint { stroke:#9ccfff }
