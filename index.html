@@ -7,8 +7,9 @@
   <title>Cody Lee — Mechanical Engineering</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon-options/blueprint.svg">
   <script>
+    document.documentElement.dataset.theme = 'dark';
     try {
-      if (localStorage.getItem('cody-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('cody-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch { /* Storage is optional for local previews. */ }
   </script>
   <link rel="stylesheet" href="style.css">
@@ -47,7 +48,7 @@
       </a>
       <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">Education</a></nav>
       <div class="header-Tools">
-        <button id="lamp" type="button" role="switch" aria-label="Dark theme" aria-checked="false">
+        <button id="lamp" type="button" role="switch" aria-label="Dark theme" aria-checked="true">
           <svg viewBox="0 0 36 84" aria-hidden="true">
             <path class="chain" d="M18 -1Q17.4 17 18 36" />
             <g class="handle">
