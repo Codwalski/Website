@@ -27,7 +27,6 @@ const projects = [
       ['installed.webp', 'The illuminated gauge cluster at night'],
       ['demo.mp4', 'The three gauges in operation'],
       ['diagram.webp', 'Wiring diagram for the gauges, sensors, and fuse taps'],
-      ['bench.webp', 'Wire and tools on the workbench'],
       ['wires.webp', 'Joining the color-coded wires'],
       ['interior.webp', 'Preparing the wiring in the cabin'],
       ['routing.webp', 'Routing the wires alongside the dashboard']
