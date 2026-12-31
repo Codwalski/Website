@@ -97,8 +97,6 @@
     background:#1b3859;
     border-color:var(--blue);
   }
-  [data-theme="dark"] .title-block { background:var(--surface) }
-  [data-theme="dark"] .title-block a:hover { background:#1b3859 }
   [data-theme="dark"] :is(.btn.primary,.views button[aria-pressed=true]) {
     background:var(--active);
     border-color:#4285ef;
