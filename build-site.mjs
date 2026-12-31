@@ -4,7 +4,7 @@ import { cpSync, mkdirSync } from 'node:fs';
 mkdirSync('public', { recursive: true });
 for (const file of [
   'index.html', 'style.css', 'portfolio.css', 'theme.css',
-  'theme.js', 'projects.js', 'sketches.js', 'site.js', 'drawings.js',
+  'theme.js', 'projects.js', 'sketches.js', 'site.js',
   'assets'
 ]) {
   cpSync(file, `public/${file}`, { recursive: true });

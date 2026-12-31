@@ -18,7 +18,6 @@
   <script defer src="projects.js"></script>
   <script defer src="sketches.js"></script>
   <script defer src="site.js"></script>
-  <script defer src="drawings.js"></script>
   <script defer src="assets/viewer.js"></script>
 </head>
 
@@ -136,11 +135,6 @@
           <h3>SolidWorks Designer</h3>
           <p>Modeled a variety of signage structures and assembled components in SolidWorks, 
             while creating and revising technical drawings to meet professional standards.</p>
-          <button class="open-drawings" aria-haspopup="dialog" aria-controls="drawings">
-            View engineering drawings <svg aria-hidden="true">
-              <use href="#arrow" />
-            </svg>
-          </button>
         </article>
         <article>
           <img class="org-logo" src="assets/logos/airboss.png" alt="">
@@ -165,46 +159,6 @@
   <dialog aria-labelledby="heading">
     <button class="close" aria-label="Close">×</button>
     <div id="detail"></div>
-  </dialog>
-  <dialog id="drawings" aria-labelledby="sheet-title">
-    <div class="sheet-bar">
-      <div aria-live="polite">
-        <div class="meta">SolidWorks · SignSpec Canada</div>
-        <h2 id="sheet-title"></h2>
-      </div>
-      <button data-action="close" aria-label="Close drawings">×</button>
-    </div>
-    <div class="sheet-view" tabindex="0" role="group" aria-label="Drawing viewport"
-      aria-description="Use plus and minus to zoom and the arrow keys to pan. Press zero to fit the drawing.">
-      <img src="assets/drawings/digital-sign-frame.png" alt="Digital sign frame"
-        aria-description="Front, side and isometric views with a detail of the frame connection." draggable="false">
-      <img src="assets/drawings/illuminated-sign.png" alt="Illuminated sign mounting"
-        aria-description="Section view with enlarged details of the top and bottom fasteners." draggable="false" hidden>
-      <img src="assets/drawings/anchor-bolt-cage.png" alt="Anchor bolt cage and foundation"
-        aria-description="Anchor bolt assembly, ring plate, and reinforced concrete foundation details."
-        draggable="false" hidden>
-      <img src="assets/drawings/sign-support-frame.png" alt="Sign support frame"
-        aria-description="Isometric and dimensioned views showing mounting holes, welds, and connection detail W."
-        draggable="false" hidden>
-    </div>
-    <div class="sheet-tools">
-      <div>
-        <button data-action="prev" aria-label="Previous drawing"><svg>
-            <use href="#down" />
-          </svg></button>
-        <span class="sheet-number"></span>
-        <button data-action="next" aria-label="Next drawing"><svg>
-            <use href="#down" />
-          </svg></button>
-      </div>
-      <small>Drag to pan · Scroll or pinch to zoom</small>
-      <div>
-        <button data-action="out" aria-label="Zoom out">−</button>
-        <output aria-label="Zoom level"></output>
-        <button data-action="in" aria-label="Zoom in">+</button>
-        <button data-action="fit" aria-label="Fit drawing to window">Fit</button>
-      </div>
-    </div>
   </dialog>
 </body>
 
