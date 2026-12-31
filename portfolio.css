@@ -64,8 +64,8 @@ h1 span { color: var(--accent) }
   border-radius: 5px;
   padding: 9px;
 }
-.lower .org-logo[src$="uw.png"] { padding: 0 }
-.lower .org-logo[src$="dal.svg"] { padding: 8px }
+.lower .org-logo[src$="uw.png"],
+.lower .org-logo[src$="dal.svg"] { padding: 7px }
 .lower .org-logo[src$="watarrow.svg"] { padding: 3px }
 .lower h3, .lower .meta, .lower p { grid-column: 2 }
 .lower article + article { border-top: 1px solid #b6cce5; padding-top: 28px; margin-top: 28px }
