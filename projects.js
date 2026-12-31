@@ -27,7 +27,6 @@ const projects = [
       ['installed.webp', 'The illuminated gauge cluster at night'],
       ['demo.mp4', 'The three gauges in operation'],
       ['diagram.webp', 'Initial Wiring diagram sketch for the connecting gauges to sensors and fuse taps'],
-      ['bench.webp', 'Wire and tools on the workbench'],
       ['wires.webp', 'Joining the color-coded wires'],
       ['interior.webp', 'Preparing the wiring in the cabin'],
       ['routing.webp', 'Routing the wires through the firewall and to the sensors']
@@ -41,7 +40,7 @@ const projects = [
     spec: 'Ansys Mechanical',
     description: 'Performed Finite Element Analysis (FEA) in ANSYS Mechanical to see how the different mounts would flex under expected load.',
     media: [
-      ['deformation.png', 'Total def`ormation of the rear motor mount, with the greatest movement shown in red'],
+      ['deformation.png', 'Total deformation of the rear motor mount, with the greatest movement shown in red'],
       ['rear-motor.png', 'CAD view of the motor mount clamped to the carbon-fiber tail boom']
     ]
   }
