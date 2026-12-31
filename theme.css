@@ -1,5 +1,5 @@
 .header-tools { display:flex; align-items:center; gap:clamp(14px,2vw,32px) }
-.bar nav { margin-left:clamp(112px,12vw,178px) }
+.bar nav { margin-left:0 }
 #lamp {
   --pull: 0;
   position:relative;
