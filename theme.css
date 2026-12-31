@@ -115,7 +115,7 @@
   [data-theme="dark"] .blueprint { stroke:#9ccfff }
   [data-theme="dark"] footer { background-color:#061220 }
   [data-theme="dark"] .org-logo { outline:1px solid var(--rule) }
-  [data-theme="dark"] .lower .org-logo[src$="watarrow.svg"] { content:url("assets/logos/watarrow-dark.svg"); background:#0a0c12; box-shadow:none }
+  [data-theme="dark"] .lower .org-logo[src$="watarrow.svg"] { content:url("assets/logos/watarrow-dark.svg"); background:#0a0c12 }
   [data-theme="dark"] .lower .org-logo[src$="airboss.png"] {
     content:url("assets/logos/airboss-dark.png");
     background:#0b1f3f;
