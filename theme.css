@@ -64,25 +64,26 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme:dark;
-    --ink:#ffffff;
+    --ink:#edf5ff;
     --blue:#86baff;
-    --line:#2c2c2e;
-    --rule:#48484c;
+    --line:#304860;
+    --rule:#415e80;
     --accent:#ff873f;
-    --surface:#141415;
-    --muted:#ffffff;
+    --surface:#11263e;
+    --muted:#b7cbe1;
     --active:#225fcb;
   }
   [data-theme="dark"] body {
-    --grid-line:#ffffff0f;
-    background-color:#000000;
+    --grid-line:#86baff14;
+    background-color:#091728;
   }
   [data-theme="dark"] #lamp { color:#a7c2e3 }
   [data-theme="dark"] #lamp .glass { fill:#243b55; filter:none }
   [data-theme="dark"] #lamp .rays { opacity:0 }
   [data-theme="dark"] #lamp .filament { stroke:#a7c2e3 }
   [data-theme="dark"] .hero {
-    background:radial-gradient(ellipse at 75% 50%,#ffffff14,transparent 60%);
+    background:radial-gradient(ellipse at 75% 50%,#548cca42,transparent 60%),
+      linear-gradient(110deg,#09172875,#1338634a);
   }
   [data-theme="dark"] #airframe img { mix-blend-mode:screen; filter:invert(1) hue-rotate(170deg) }
   [data-theme="dark"] :is(p,.summary,.parts,.views button) { color:var(--muted) }
@@ -91,7 +92,7 @@
     border-color:var(--rule);
   }
   [data-theme="dark"] :is(.btn,.controls button,.views button):hover {
-    background:#262628;
+    background:#1b3859;
     border-color:var(--blue);
   }
   [data-theme="dark"] :is(.btn.primary,.views button[aria-pressed=true]) {
@@ -103,16 +104,20 @@
   [data-theme="dark"] .hero-skills span { background:var(--surface) }
   [data-theme="dark"] [data-layout=sheets] .cards button {
     background:var(--surface);
-    box-shadow:0 5px 0 #262628;
+    box-shadow:0 5px 0 #1f3a57;
   }
-  [data-theme="dark"] .card-body svg { background:#262628 }
+  [data-theme="dark"] .card-body svg { background:#203e60 }
   [data-theme="dark"] .cards button:is(:hover,:focus-visible) svg { background:var(--active) }
-  [data-theme="dark"] [data-layout=sheets] .parts { background:#0b0b0c }
+  [data-theme="dark"] [data-layout=sheets] .parts { background:#0e2034 }
   [data-theme="dark"] :is(.parts,.parts span + span,.lower article + article) { border-color:var(--line) }
   [data-theme="dark"] .sketch { stroke:#bedaef }
   [data-theme="dark"] .sketch .flow { stroke:#87bafa }
   [data-theme="dark"] .blueprint { stroke:#9ccfff }
-  [data-theme="dark"] footer { background-color:#000000 }
+  [data-theme="dark"] footer { background-color:#061220 }
   [data-theme="dark"] .org-logo { outline:1px solid var(--rule) }
+  [data-theme="dark"] .lower .org-logo[src$="signspec.png"] {
+    content:url("assets/logos/signspec-dark.png");
+    background:#000000;
+  }
 }
 @media print { #lamp { display:none } }
