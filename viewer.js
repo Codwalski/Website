@@ -189,7 +189,8 @@ async function init() {
   }
   canvas.hidden = false;
   resize();
-  frame.querySelector('img').hidden = true;
+  const fallback = frame.querySelector('img');
+  if (fallback) fallback.hidden = true;
   new ResizeObserver(resize).observe(canvas);
 }
 init().catch(console.error);
