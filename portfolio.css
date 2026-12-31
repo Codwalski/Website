@@ -320,14 +320,14 @@ h1 span { color: var(--accent) }
 .sketch .flow { stroke: #305fa2; stroke-width: 1.65 }
 .sketch .hand { stroke-width: 2.2 }
 .gears { top: 21% }
-.bolt { top: 56% }
+.arm { top: 56% }
 #about { padding-top: 24px; padding-bottom: 96px }
 .grad { top: 34% }
 @media (max-width:760px) {
   #about { padding-bottom: 48px }
   .lower h2 { display: flex; align-items: center; min-height: 88px }
   .sketch { top: 36px; left: auto; right: 0; width: min(42%,128px) }
-  .bolt { display: none }
+  .arm { display: none }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   .sketch:not(.drawn) { visibility: hidden }

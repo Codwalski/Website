@@ -38,49 +38,51 @@
       <path class="hand" d="M36 18q-10 24 6 9 5 11 11-6m3 12 4-4-1 9M260 156q-10 24 6 9 5 11 11-6m2 8q9-8 7-1l-8 8 8-1"/>
     </g>`;
 
-  // Exploded hex bolt, flat washer, and hex nut along a shared centerline.
-  const bolt = `
-    <g transform="rotate(-7 150 108)">
+  // Articulated 3-joint robotic arm with parallel gripper and kinematic motion arcs.
+  const arm = `
+    <g transform="rotate(-2 150 110)">
       <g class="guide">
-        <path d="M14 104H288"/>
-        <path d="M76 54V32 M188 86V32"/>
+        <path d="M85 174V134L138 52L224 88V148"/>
+        <path d="M196 88H262 M40 134H128"/>
       </g>
-      <!-- Length dimension line above the shank -->
+      <!-- Grounded base plate and pedestal turret -->
+      <path d="M22 186H148 M34 186V174H136V186"/>
+      <path d="M52 174L58 146H72 M98 146H112L118 174"/>
+      <path d="M58 146L67 134 M112 146L103 134"/>
       <g class="light">
-        <path d="M76 40H122 M142 40H188 M83 37L76 40L83 43 M181 37L188 40L181 43"/>
+        <path d="M46 174V168 M124 174V168 M56 160H114"/>
+        <path d="M28 194l8-8 M44 194l8-8 M60 194l8-8 M76 194l8-8 M92 194l8-8 M108 194l8-8 M124 194l8-8 M140 194l8-8"/>
       </g>
-      <path class="hand" d="M129 33L126 46H136"/>
-      <!-- Hex bolt head (side 3/4 view) -->
-      <path d="M44 60H76 V148H44 M38 82H76 M38 126H76"/>
-      <path d="M44 60Q32 71 38 82Q30 104 38 126Q32 137 44 148"/>
+      <!-- Shoulder joint (J1) -->
+      <circle cx="85" cy="134" r="18"/>
+      <circle class="light" cx="85" cy="134" r="10"/>
+      <circle cx="85" cy="134" r="4"/>
+      <!-- Lower link arm (tangent between J1 and J2) -->
+      <path d="M71 123L127 43 M100 144L150 60"/>
+      <path class="light" d="M97 109L122 71 M103 113L128 75 M97 109Q98 114 103 113 M122 71Q127 70 128 75"/>
+      <!-- Elbow joint (J2) -->
+      <circle cx="138" cy="52" r="14"/>
+      <circle class="light" cx="138" cy="52" r="8"/>
+      <circle cx="138" cy="52" r="3.5"/>
+      <!-- Upper link arm (tangent between J2 and J3) -->
+      <path d="M143 39L228 79 M133 65L220 97"/>
+      <path class="light" d="M161 57L202 74 M158 64L199 81 M161 57Q156 59 158 64 M202 74Q204 79 199 81"/>
+      <!-- Flex cable looping neatly over the elbow -->
+      <path class="light" d="M88 100Q98 54 126 37Q146 27 166 49"/>
+      <!-- Wrist joint (J3) and parallel gripper -->
+      <circle cx="224" cy="88" r="10"/>
+      <circle class="light" cx="224" cy="88" r="4.5"/>
+      <path d="M218 96V106H232V94"/>
+      <path d="M206 106H244V115H206Z"/>
+      <path d="M210 115L203 132L212 146H217L210 132L217 115"/>
+      <path d="M240 115L247 132L238 146H233L240 132L233 115"/>
       <g class="light">
-        <path d="M42 134l10-8 M48 141l15-12 M56 146l16-13 M67 146l7-6"/>
+        <path d="M212 135H216 M214 140H217 M234 135H238 M233 140H236"/>
       </g>
-      <!-- Unthreaded shank -->
-      <path d="M76 84H118 M76 124H118"/>
-      <path class="light" d="M81 91H114"/>
-      <!-- Right-hand threaded section and chamfered tip -->
-      <path d="M118 84L123 89L128 84L133 89L138 84L143 89L148 84L153 89L158 84L163 89L168 84L173 89L178 84L183 89"/>
-      <path d="M118 119L123 124L128 119L133 124L138 119L143 124L148 119L153 124L158 119L163 124L168 119L173 124L178 119L183 124"/>
-      <path d="M183 89L188 94V114L183 124"/>
-      <path d="M128 84L123 124 M138 84L133 124 M148 84L143 124 M158 84L153 124 M168 84L163 124 M178 84L173 124"/>
-      <g class="light">
-        <path d="M118 84V119 M123 89L118 119 M133 89L128 119 M143 89L138 119 M153 89L148 119 M163 89L158 119 M173 89L168 119 M183 89L178 119"/>
-      </g>
-      <!-- Exploded flat washer -->
-      <path d="M206 72C215 72 215 136 206 136C197 136 197 72 206 72"/>
-      <path d="M211 72C220 72 220 136 211 136 M206 72H211 M206 136H211"/>
-      <path class="light" d="M206 85C211 85 211 123 206 123C201 123 201 85 206 85"/>
-      <!-- Exploded hex nut -->
-      <path d="M238 62H268 M238 82H268 M238 126H268 M238 146H268"/>
-      <path d="M238 62Q230 72 234 82Q228 104 234 126Q230 136 238 146"/>
-      <path d="M268 62Q276 72 272 82Q278 104 272 126Q276 136 268 146"/>
-      <g class="light">
-        <path d="M238 134l10-8 M244 142l16-13 M254 145l14-11"/>
-      </g>
-      <!-- Blue assembly and tightening motion arcs -->
-      <path class="flow" d="M226 164Q254 184 278 156 L268 157 M278 156L275 166"/>
-      <path class="flow" d="M264 46Q244 36 226 48 L235 48 M226 48L230 40"/>
+      <!-- Blue joint rotation and gripper pinch arrows -->
+      <path class="flow" d="M54 116Q52 93 74 83 L64 81 M74 83L69 92"/>
+      <path class="flow" d="M111 42Q117 20 144 21 L136 15 M144 21L136 27"/>
+      <path class="flow" d="M192 154H208 L203 150 M208 154L203 158 M258 154H242 L247 150 M242 154L247 158"/>
     </g>`;
 
   const grad = `
@@ -187,7 +189,7 @@
     });
   }
 
-  insert('experience', 'bolt', bolt);
+  insert('experience', 'arm', arm);
   insert('experience', 'gears', gears);
   insert('about', 'grad', grad);
   insert('projects', 'frame', frame, '710 25 255 300');
