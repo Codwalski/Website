@@ -149,7 +149,7 @@ if ('IntersectionObserver' in window) {
       }
     }
   }, { threshold: [0, 0.18] });
-  document.querySelectorAll('#projects .row, .cards button, #experience article, #about > div, .title-block, .sketch')
+  document.querySelectorAll('#projects .row, .cards button, #experience article, #about > div, .sketch')
     .forEach(el => observer.observe(el));
 }
 
