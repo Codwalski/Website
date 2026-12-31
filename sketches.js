@@ -48,42 +48,44 @@
       <path d="M62 18l78-5M75 26q18-9 5 4 12 2-6 11M110 23l-12 1-5 17 14-2m-11-7 11-2M116 23l14-2m-8 2-4 15m-8 2 16-2"/>
     </g>`;
 
-  // Two pitch circles at the same module, with one gear offset by half a tooth.
-  function gear(x, y, teeth, phase) {
-    const radius = teeth * 4;
-    function point(angle, r) {
-      const a = phase + angle * 2 * Math.PI / teeth;
-      return [x + Math.cos(a) * r, y + Math.sin(a) * r].map(v => v.toFixed(2)).join(' ');
-    }
-    const outline = [];
-    for (let i = 0; i < teeth; i++) {
-      for (const [offset, depth] of [[-.34,-9],[-.17,7],[.17,7],[.34,-9]]) {
-        outline.push(point(i + offset, radius + depth));
-      }
-    }
-    let spokes = '';
-    for (let i = 0; i < teeth / 2; i++) {
-      const [cx, cy] = point(i * 2, radius * .56).split(' ');
-      spokes += `<circle cx="${cx}" cy="${cy}" r="${radius * .15}"/>`;
-    }
-    return `<g>
-      <circle class="guide" cx="${x}" cy="${y}" r="${radius}"/>
-      <path d="M${outline.join('L')}Z"/>
-      <circle class="light" cx="${x}" cy="${y}" r="${radius - 13}"/>
-      <circle cx="${x}" cy="${y}" r="${radius * .3}"/>
-      <circle cx="${x}" cy="${y}" r="${radius * .19}"/>
-      <g class="light">${spokes}</g>
-    </g>`;
-  }
-
-  const gears = `
-    <g transform="rotate(-19 143 98)">
-      <path class="guide" d="M7 98L280 98M95 11L95 185M207 41L207 160"/>
-      ${gear(95, 98, 16, 0)}
-      ${gear(207, 98, 12, Math.PI / 12)}
-      <path class="light" d="M32 140Q60 189 124 171M227 43Q271 57 265 112"/>
-      <path class="flow" d="M26 54Q60 4 123 20L112 11m11 9-15 5M177 151Q219 176 258 132L242 137m16-5-5 16"/>
-      <path class="hand" d="M36 18q-10 24 6 9 5 11 11-6m3 12 4-4-1 9M260 156q-10 24 6 9 5 11 11-6m2 8q9-8 7-1l-8 8 8-1"/>
+  const grad = `
+    <g transform="rotate(-2 150 112)">
+      <g class="guide">
+        <path d="M18 188L282 188"/>
+        <path d="M151 16L151 34 M151 188L151 203"/>
+      </g>
+      <!-- Bottom book (spine facing front, pages on right end) -->
+      <path d="M46 162H228 M46 188H228 M46 162C33 163 33 187 46 188 M46 162L57 156"/>
+      <path d="M228 162L256 146 M228 188L256 172 M228 162C220 167 220 183 228 188 M256 146C249 152 249 166 256 172"/>
+      <g class="light">
+        <path d="M68 162V188 M73 162V188 M194 162V188 M199 162V188"/>
+        <path d="M90 175H160"/>
+        <path d="M226 169L252 154 M225 175L251 160 M226 181L252 166"/>
+      </g>
+      <!-- Top book (curved spine on left, pages facing front) -->
+      <path d="M62 138H216 M62 162H216 M62 138C50 139 50 161 62 162"/>
+      <path d="M62 138L90 122 M216 138L244 122 M216 162L244 146 M244 122V146 M90 122H104 M198 122H244"/>
+      <g class="light">
+        <path d="M64 143H212 M63 148H212 M63 153H212 M64 157H212"/>
+        <path d="M216 144L244 128 M216 150L244 134 M216 156L244 140"/>
+      </g>
+      <!-- Bookmark ribbon peeking between top book pages -->
+      <path class="flow" d="M174 152L179 182L174 176L169 183L171 152"/>
+      <!-- Graduation cap crown (skullcap) -->
+      <path d="M104 92V118 M198 91V118 M104 118C104 133 198 133 198 118"/>
+      <g class="light">
+        <path d="M112 103l6 17 M120 109l6 16 M129 113l5 13 M138 116l3 11"/>
+      </g>
+      <!-- Mortarboard (flat diamond top + front edge thickness) -->
+      <path d="M48 69L152 34L254 67L150 102Z"/>
+      <path d="M48 69V74L150 107L254 72V67 M150 102V107"/>
+      <g class="light">
+        <path d="M74 61l18-6 M80 65l28-9 M88 68l36-12"/>
+      </g>
+      <!-- Center button and flowing blue tassel -->
+      <circle class="flow" cx="151" cy="68" r="4"/>
+      <path class="flow" d="M155 68Q197 72 229 77Q237 78 237 88V116"/>
+      <path class="flow" d="M233 116H241 M236 117L230 133 M237 117L235 134 M238 117L240 134 M239 117L244 133"/>
     </g>`;
 
   // Line studies from the supplied ISO view, mounting section M and detail AF.
@@ -152,7 +154,7 @@
 
   insert('experience', 'beam', beam);
   insert('experience', 'wing', wing);
-  insert('about', 'gears', gears);
+  insert('about', 'grad', grad);
   insert('projects', 'frame', frame, '710 25 255 300');
   insert('experience', 'mount', mount, '540 35 185 245');
   insert('about', 'joint', joint, '350 296 275 264');
