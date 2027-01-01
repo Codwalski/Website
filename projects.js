@@ -36,7 +36,7 @@ const projects = [
     folder: 'fea',
     title: 'Finite Element Analysis',
     summary: 'Analyzing various motor mount designs under expected load conditions using ANSYS Mechanical.',
-    category: 'WatArrow - Simulation',
+    category: 'WatArrow - Aero Analysis',
     spec: 'Ansys Mechanical',
     description: 'Performed Finite Element Analysis (FEA) in ANSYS Mechanical to see how the different mounts would flex under expected load.',
     media: [
